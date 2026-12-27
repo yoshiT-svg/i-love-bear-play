@@ -6,8 +6,6 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#16240c">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="I Love Bear">
 <link rel="manifest" href="manifest.webmanifest">
@@ -35,7 +33,7 @@ button{font-family:inherit;cursor:pointer}
 #hud{position:fixed;inset:0;pointer-events:none;z-index:10}
 .hud-top{position:absolute;top:calc(var(--safe-t) + 8px);left:calc(var(--safe-l) + 10px);right:calc(var(--safe-r) + 10px);
   display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-.pills{display:flex;gap:6px;flex-wrap:wrap;max-width:44vw}
+.pills{display:flex;gap:6px;flex-wrap:nowrap;max-width:46vw}
 .pill{background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
   border-radius:999px;padding:4px 11px;font-weight:800;font-size:clamp(13px,2.1vmax,18px);display:flex;align-items:center;gap:5px;
   text-shadow:0 1px 2px rgba(0,0,0,.6);white-space:nowrap}
@@ -65,9 +63,9 @@ button{font-family:inherit;cursor:pointer}
   background:linear-gradient(90deg,#FF4081 0 30%,transparent 30% 70%,#FF4081 70%);border-radius:2px}
 #hitmark::before{transform:rotate(45deg)}#hitmark::after{transform:rotate(-45deg)}
 #hitmark.on{opacity:1;transition:none}
-#toasts{position:absolute;left:50%;top:calc(var(--safe-t) + 58px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;width:90vw}
-.toast{background:rgba(20,12,4,.72);border:1px solid rgba(255,200,120,.45);border-radius:999px;padding:6px 16px;font-weight:800;
-  font-size:clamp(13px,2.2vmax,18px);text-shadow:0 1px 2px #000;animation:tin .25s ease-out,tout .4s ease-in 2.2s forwards;white-space:nowrap}
+#toasts{position:fixed;z-index:45;pointer-events:none;left:calc(var(--safe-l) + 10px);top:calc(var(--safe-t) + 56px);max-width:min(46vw,460px)}
+.toast{background:rgba(20,12,4,.72);border:1px solid rgba(255,200,120,.45);border-radius:999px;padding:6px 14px;font-weight:800;
+  font-size:clamp(13px,1.5vmax,16px);text-shadow:0 1px 2px #000;animation:tin .25s ease-out,tout .4s ease-in 2.2s forwards;border-radius:14px}
 @keyframes tin{from{transform:translateY(-10px) scale(.9);opacity:0}}
 @keyframes tout{to{opacity:0;transform:translateY(-8px)}}
 #freeze{position:absolute;left:50%;top:64%;transform:translateX(-50%);background:rgba(0,70,30,.75);border:2px solid #69F0AE;
@@ -123,7 +121,7 @@ button{font-family:inherit;cursor:pointer}
 .mascot .m-ear{transform-box:fill-box;transform-origin:50% 100%;animation:mear 3.1s ease-in-out infinite}
 .mascot-over{display:block;margin:-6px auto 4px;width:clamp(54px,12vmin,92px)}
 @keyframes mear{0%,80%,100%{transform:rotate(0)}88%{transform:rotate(-12deg)}}
-.sub{color:#FFE0B2;font-size:clamp(12px,2.6vmin,17px);margin:8px 0 12px;font-weight:700}
+.sub{display:flex;flex-wrap:wrap;gap:2px 16px;color:#FFE0B2;font-size:clamp(12px,2.6vmin,17px);margin:8px 0 12px;font-weight:700}
 .rules{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px}
 .rule{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13);border-radius:10px;padding:6px 9px;font-size:clamp(10.5px,2.1vmin,13.5px);line-height:1.35}
 .rule b{color:#FFCC80}
@@ -134,7 +132,7 @@ button{font-family:inherit;cursor:pointer}
 .btn-primary:active{transform:translateY(4px);box-shadow:0 2px 0 #8C2A0B}
 .btn-sub{padding:10px 20px;font-size:clamp(14px,3vmin,18px);font-weight:800;color:#fff;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3)}
 .btn-icon{width:48px;height:48px;border-radius:50%;font-size:20px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;flex:none}
-.best{margin-top:10px;font-size:13px;color:#C5E1A5;font-weight:700}
+.best{color:#C5E1A5;white-space:nowrap}
 .diff{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
 .dbtn{padding:5px 3px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#fff;
   display:flex;flex-direction:column;align-items:center;line-height:1.15}
@@ -157,7 +155,13 @@ button{font-family:inherit;cursor:pointer}
 @keyframes bigpop{from{transform:scale(.3);opacity:0}}
 .panel h2{margin:0 0 6px;font-size:clamp(28px,7vmin,46px);color:#FFD54F;text-shadow:0 3px 0 #E65100}
 .panel .big{font-size:clamp(40px,10vmin,64px);font-weight:900;color:#FF80AB;text-shadow:0 3px 0 #880E4F;margin:6px 0}
-.panel .stats{display:flex;justify-content:center;gap:16px;font-size:14px;color:#DCEDC8;margin-bottom:16px;font-weight:700}
+.newbest{color:#FFD54F;font-weight:900;margin-bottom:6px}
+.opts{display:grid;grid-template-columns:auto minmax(120px,1fr) 3em;gap:6px 14px;align-items:center;text-align:left;font-weight:700;margin:12px 0 18px}
+.opts input[type=range]{width:100%;height:40px;accent-color:#FF7043}
+.opts input[type=checkbox]{width:28px;height:28px;margin:6px 0;accent-color:#FF7043}
+#settings{z-index:46;background:rgba(10,24,6,.93)}
+#settings .btn-primary{width:100%}
+.panel .stats{display:grid;grid-template-columns:auto auto;justify-content:center;text-align:left;gap:3px 20px;font-size:14px;color:#DCEDC8;margin-bottom:16px;font-weight:700}
 .panel .btns{display:flex;flex-direction:column;gap:10px}
 #rotate{position:fixed;inset:0;z-index:50;background:#16240c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-weight:800;font-size:18px}
 #rotate .ph{font-size:64px;animation:rot 1.6s ease-in-out infinite}
@@ -166,18 +170,18 @@ button{font-family:inherit;cursor:pointer}
 #safe-probe{position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 @media (max-height:520px){
   .rules{gap:5px;margin-bottom:10px}.rule{padding:4px 7px}.sub{margin:5px 0 8px}
-  .ctrl-card{padding:9px 11px}.keys{gap:4px 8px}.tabs{margin-bottom:7px}.best{margin-top:6px}
+  .ctrl-card{padding:9px 11px}.keys{gap:4px 8px}.tabs{margin-bottom:7px}
 }
 @media (orientation:portrait) and (max-width:760px){ #title .card{grid-template-columns:1fr} }
 
 #fever-fill{height:100%;width:0%;background:linear-gradient(90deg,#FFD54F,#FF8F00);border-radius:4px;transition:width .25s}
 #fever-box.fever-on .bar-label{color:#FFD54F}
-#combo{position:absolute;top:19%;left:50%;transform:translateX(-50%);font-size:clamp(22px,4.5vw,38px);font-weight:900;color:#FFD54F;text-shadow:0 2px 0 #B25F00,0 4px 14px rgba(0,0,0,.45);letter-spacing:.06em;pointer-events:none;animation:comboPop .3s ease-out}
+#combo{position:absolute;white-space:nowrap;top:15%;left:50%;transform:translateX(-50%);font-size:clamp(20px,2.8vw,32px);font-weight:900;color:#FFD54F;text-shadow:0 2px 0 #B25F00,0 4px 14px rgba(0,0,0,.45);letter-spacing:.06em;pointer-events:none;animation:comboPop .3s ease-out}
 @keyframes comboPop{0%{transform:translateX(-50%) scale(1.5)}100%{transform:translateX(-50%) scale(1)}}
 #photo{position:fixed;inset:0;z-index:40}
 #photo-frame{position:absolute;inset:3.5%;border:10px solid #FFF8EC;border-radius:6px;box-shadow:0 0 0 2px rgba(90,60,20,.35),0 18px 50px rgba(0,0,0,.5);pointer-events:none}
-#photo-cap{position:absolute;left:18px;bottom:12px;font-weight:800;font-size:clamp(13px,2.4vw,20px);color:#FFF8EC;text-shadow:0 1px 6px rgba(0,0,0,.8)}
-#photo-btns{position:absolute;left:50%;bottom:calc(5.5% + 8px);transform:translateX(-50%);display:flex;gap:10px}
+#photo-cap{max-width:52%;position:absolute;left:18px;bottom:12px;font-weight:800;font-size:clamp(13px,2.4vw,20px);color:#FFF8EC;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+#photo-btns{position:absolute;right:calc(3.5% + 22px);bottom:calc(3.5% + 20px);display:flex;gap:10px}
 #photo-btns button{pointer-events:auto}
 
 /* ===== スマホ最適化（タッチ端末・低丈の横画面） ===== */
@@ -190,21 +194,26 @@ button{font-family:inherit;cursor:pointer}
   .pill{padding:3px 9px;font-size:12.5px}
   .pill.time{font-size:15px;min-width:3.9em}
   .pill.diff-pill{display:none}
-  .pills{max-width:38vw;gap:4px}
+  .pills{max-width:46vw;gap:4px}
   #toasts{top:calc(var(--safe-t) + 44px)}
-  #combo{top:16%}
+  #combo{top:14%;font-size:20px}
   .logo{font-size:clamp(30px,8vmin,46px)}
   .mascot{width:clamp(44px,11vmin,66px)}
   .panel{padding:14px 16px}
   .panel .big{font-size:clamp(32px,9vmin,46px)}
   .panel h2{font-size:clamp(24px,6vmin,34px)}
   #photo-frame{inset:2.5%}
-  #photo-cap{font-size:12px;left:12px;bottom:8px;max-width:55%}
-  #photo-btns{bottom:calc(4.5% + 4px);gap:8px}
+  #photo-cap{font-size:12px;left:12px;bottom:8px;max-width:50%}
+  #photo-btns{gap:8px}
+  .panel .stats{font-size:12px;margin-bottom:9px}
+  .panel .btns{gap:7px}
+  #over .btns,#pause .btns{display:grid;grid-template-columns:1fr 1fr}
+  #over .btns .btn-primary,#pause .btns .btn-primary{grid-column:1/-1}
+  .mascot-over{width:44px}
+  .opts{margin:4px 0 10px;gap:0 12px}
   #photo-btns .btn-primary,#photo-btns .btn-sub{padding:8px 14px;font-size:14px}
   #pause-btn{width:36px;height:36px;font-size:15px}
 }
-
 </style>
 </head>
 <body>
@@ -217,7 +226,8 @@ button{font-family:inherit;cursor:pointer}
     <div class="pills">
       <div class="pill time" id="time-pill">⏱ <span id="time">3:00</span></div>
       <div class="pill diff-pill"><span class="diff-name">中級</span></div>
-      <div class="pill">🐻 <span id="score">0</span></div>
+      <div class="pill">⭐ <span id="score">0</span></div>
+      <div class="pill">🐻 <span id="friends">0</span></div>
       <div class="pill">👦 <span id="allies">0</span></div>
       <div class="pill">🐝 <span id="hive">0</span>/5</div>
     </div>
@@ -231,10 +241,11 @@ button{font-family:inherit;cursor:pointer}
     </div>
   </div>
   <div id="crosshair"><div class="ring"></div><div class="dot"></div><div id="hitmark"></div></div>
-  <div id="toasts"></div>
   <div id="combo" class="hidden"></div>
   <div id="freeze" class="hidden">🐊 ワニに噛まれた！ <span id="freeze-t">3.0</span></div>
 </div>
+
+<div id="toasts" role="status"></div>
 
 <div id="touch" class="hidden">
   <div id="zone-move"></div>
@@ -271,15 +282,14 @@ button{font-family:inherit;cursor:pointer}
         </svg>
         <div class="logo">I <span class="heart">♥</span> Bear</div>
       </div>
-      <div class="sub">里山の平和使節団 ─ 3分一本勝負</div>
+      <div class="sub">里山の平和使節団 ─ 3分一本勝負<span class="best">🏆 <span class="diff-name">中級</span>ベスト <span id="best-title">0</span>点</span></div>
       <div class="rules">
-        <div class="rule">🍊 <b>柿を当てる</b>と熊と仲良し！</div>
+        <div class="rule">🍊 <b>柿を当てて</b>熊と仲良しに<br><small>5頭続けるごとに得点アップ（最大3倍）</small></div>
         <div class="rule">🐻‍❄️ <span data-k="polarInt">30</span>秒ごとに<b>シロクマ</b><br><small>柿<span data-k="polarKaki">5</span>・蜂<span data-k="polarBee">9</span>・必殺1で仲良し</small></div>
-        <div class="rule">🔥 <span data-k="cost">5</span>頭仲良くで<b>必殺技</b>（巨大柿）</div>
-        <div class="rule">🐝 <b>蜂の巣</b>に柿5発→蜂3匹<br><small>熊は蜂<span data-k="bearBee">3</span>匹で仲良し／カラスが蜂を食べる</small></div>
-        <div class="rule">🐗 <span data-k="boarInt">30</span>秒ごとに<b>イノシシ</b>が金太郎を襲う<br><small>柿<span data-k="boarHP">8</span>発で追い払って守ろう</small></div>
-        <div class="rule">⚔️ 残り30秒で家から<b>侍</b>が出現<br><small>刀に注意・柿<span data-k="samHP">50</span>発で倒せる</small></div>
-        <div class="rule">🐒🦀 猿蟹で<b>大爆発</b>／🐊 <b>ワニ</b>に噛まれると<span data-k="freeze">3</span>秒動けない</div>
+        <div class="rule">🔥 <span data-k="cost">5</span>頭で<b>必殺技</b>（巨大柿）<br><small>まわりの熊をまとめて仲良しに</small></div>
+        <div class="rule">🐝 <b>蜂の巣</b>に柿5発で蜂3匹<br><small>蜂を狙うカラスは <span data-k="pCrow">5</span>点</small></div>
+        <div class="rule">🐗 <b>イノシシ</b>から金太郎を守る<br><small>柿<span data-k="boarHP">8</span>発で撃退 <span data-k="pBoar">15</span>点・残った金太郎 各<span data-k="pKin">20</span>点</small></div>
+        <div class="rule">⚔️ 残り30秒で<b>侍</b>が出現<br><small>柿<span data-k="samHP">50</span>発で倒すと <span data-k="pSam">40</span>点</small></div>
       </div>
       <div class="diff" id="diff">
         <button class="dbtn" data-lv="0"><b>初級</b><small>のんびり</small></button>
@@ -290,8 +300,8 @@ button{font-family:inherit;cursor:pointer}
       <div class="start-row">
         <button id="start-btn" class="btn-primary">🪓 まさかり担いで出発！</button>
         <button id="mute-title" class="btn-icon" aria-label="音">🔊</button>
+        <button id="opt-title" class="btn-icon" aria-label="設定">⚙️</button>
       </div>
-      <div class="best">🏆 <span class="diff-name">中級</span>のベスト：<span id="best-title">0</span> 頭</div>
     </div>
     <div class="ctrl-card">
       <div class="tabs">
@@ -336,6 +346,7 @@ button{font-family:inherit;cursor:pointer}
     <div class="btns">
       <button id="resume-btn" class="btn-primary">▶ 再開する</button>
       <button id="mute-pause" class="btn-sub">🔊 サウンド：ON</button>
+      <button id="opt-pause" class="btn-sub">⚙️ 設定</button>
       <button id="quit-btn" class="btn-sub">🏠 タイトルへ</button>
     </div>
   </div>
@@ -344,14 +355,27 @@ button{font-family:inherit;cursor:pointer}
 <div id="over" class="overlay hidden">
   <div class="panel">
     <h2 id="over-title">タイムアップ！</h2>
-    <div>仲良くなった熊</div>
-    <div class="big"><span id="final-score">0</span> 頭</div>
-    <div class="stats"><span>🎚 <span class="diff-name">中級</span></span><span>🐻‍❄️ シロクマ <span id="final-polar">0</span></span><span>🏆 ベスト <span id="final-best">0</span></span></div>
+    <div class="big"><span id="final-score">0</span> 点</div>
+    <div id="final-new" class="newbest hidden">🎉 ベスト更新！</div>
+    <div class="stats"><span>🐻 なかよし <span id="final-friends">0</span>頭</span><span>🐻‍❄️ シロクマ <span id="final-polar">0</span>頭</span><span>✨ 最大 <span id="final-combo">0</span>コンボ</span><span>🛡 守りの得点 <span id="final-guard">0</span></span><span>👦 金太郎 <span id="final-kin">0</span>点</span><span>🏆 <span class="diff-name">中級</span>ベスト <span id="final-best">0</span></span></div>
     <div class="btns">
       <button id="retry-btn" class="btn-primary">🔁 もう一度遊ぶ</button>
       <button id="photo-btn" class="btn-sub">📸 記念写真</button>
       <button id="home-btn" class="btn-sub">🏠 タイトルへ</button>
     </div>
+  </div>
+</div>
+
+<div id="settings" class="overlay hidden">
+  <div class="panel">
+    <h2>設定</h2>
+    <div class="opts">
+      <label for="opt-bgm">🎵 BGM</label><input id="opt-bgm" type="range" min="0" max="100" step="5"><span id="opt-bgm-v"></span>
+      <label for="opt-se">🔔 効果音</label><input id="opt-se" type="range" min="0" max="100" step="5"><span id="opt-se-v"></span>
+      <label for="opt-sens">👀 視点の速さ</label><input id="opt-sens" type="range" min="40" max="200" step="10"><span id="opt-sens-v"></span>
+      <label for="opt-fx">🎬 揺れとスロー</label><input id="opt-fx" type="checkbox"><span></span>
+    </div>
+    <button id="opt-close" class="btn-primary">閉じる</button>
   </div>
 </div>
 
@@ -365,14 +389,14 @@ button{font-family:inherit;cursor:pointer}
 
 <div id="rotate" class="hidden"><div class="ph">📱</div><div>横向きにして遊んでね</div></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/three.min.js"></script>
 <script>
 (function(){
 'use strict';
 const $ = id => document.getElementById(id);
 const loadingEl = $('loading');
 if (typeof THREE === 'undefined') {
-  loadingEl.innerHTML = 'three.js を読み込めませんでした。<br>インターネット接続を確認して再読み込みしてください。';
+  loadingEl.innerHTML = 'three.js を読み込めませんでした。<br>js/three.min.js があるか確認してください。';
   return;
 }
 
@@ -409,6 +433,8 @@ const CFG = {
   kakiTree: { x: 6, z: -4 },
   start: { x: 0, z: 22 }
 };
+// 守りの得点（コンボとフィーバーの倍率もかかる）。kintaro は最後まで残った1人あたり
+const PTS = { boar: 15, crow: 5, samurai: 40, kintaro: 20 };
 const DMG = { kaki: 9, axe: 9, bee: 5, special: 45, boom: 45 };
 
 // =====================================================================
@@ -566,7 +592,8 @@ const TOON_GRAD = (() => {
 })();
 function toonMat(o) { return new THREE.MeshToonMaterial(Object.assign({ vertexColors: true, gradientMap: TOON_GRAD }, o || {})); }
 MAT.toon = toonMat();
-const MAT_GOLD = toonMat({ color: 0xFFB300 });
+const MAT_GOLD = toonMat({ emissive: 0x4A3200 });
+MAT.fade = toonMat({ transparent: true, opacity: 0.3, depthWrite: false }); // 目の前をふさぐ仲間を透かす
 MAT.toonDouble = toonMat({ side: THREE.DoubleSide });
 // キャラクターの輪郭線（裏面を法線方向に少し膨らませて描く）
 const OUTLINE_MAT = new THREE.MeshBasicMaterial({ color: 0x2A1B12, side: THREE.BackSide });
@@ -729,7 +756,7 @@ function bearRig(c) {
     } else {
       head.push(P(SPH, 0x120C0A, [sx * 0.16, 1.73, 0.415], [0.058, 0.07, 0.035]));
       head.push(P(SPH, 0xFFFFFF, [sx * 0.145, 1.755, 0.448], [0.018, 0.018, 0.008]));
-      head.push(P(BOX, c.brow, [sx * 0.16, 1.83, 0.415], [0.13, 0.03, 0.03], [0, sx * 0.2, -sx * 0.38]));
+      head.push(P(BOX, c.brow, [sx * 0.16, 1.83, 0.415], [0.13, 0.03, 0.03], [0, sx * 0.2, sx * 0.42]));
     }
   }
   if (happy) {
@@ -941,8 +968,8 @@ function samuraiRig() {
     ] }
   ]);
 }
-function kakiGeo() {
-  const L = [P(SPH, 0xFF7A1A, [0, 0, 0], [0.2, 0.17, 0.2]), P(SPH, 0xFFB15C, [-0.07, 0.06, 0.1], [0.06, 0.04, 0.05]), P(CYL, 0x5D4037, [0, 0.21, 0], [0.016, 0.06, 0.016])];
+function kakiGeo(col, hi) {
+  const L = [P(SPH, col || 0xFF7A1A, [0, 0, 0], [0.2, 0.17, 0.2]), P(SPH, hi || 0xFFB15C, [-0.07, 0.06, 0.1], [0.06, 0.04, 0.05]), P(CYL, 0x5D4037, [0, 0.21, 0], [0.016, 0.06, 0.016])];
   for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + 0.4; L.push(P(BOX, 0x3C7A2A, [Math.cos(a) * 0.07, 0.165, Math.sin(a) * 0.07], [0.11, 0.02, 0.06], [0, -a, 0])); }
   return mergeParts(L);
 }
@@ -1020,6 +1047,7 @@ const GEO = {
   crocBody: crocBodyGeo(), crocTail: crocTailGeo(), crocJaw: crocJawGeo(),
   crow: crowBodyGeo(), wingL: crowWingGeo(-1), wingR: crowWingGeo(1)
 };
+const GOLD_KAKI = kakiGeo(0xFFCE1F, 0xFFF7BE);
 const RIG = {
   bear: bearRig({ body: 0x2B2420, belly: 0x352C27, muzzle: 0xCDA77E, inner: 0x8D6E63, pad: 0x8D6E63, nose: 0x161010, mark: 0xF4EEE2, brow: 0xC9A27A, mood: 'angry' }),
   bearG: bearRig({ body: 0xFF9DC8, belly: 0xFFC6DF, muzzle: 0xFFE6EF, inner: 0xFF7FB0, pad: 0xFF7FB0, nose: 0x7A2238, mark: 0xFFF38A, blush: 0xFF5C93, mood: 'happy' }),
@@ -1032,6 +1060,7 @@ const RIG = {
 // ワールド生成
 // =====================================================================
 const obstacles = [];   // {x, z, r, h}
+const treeMeshes = [];
 const treeSpots = [];   // 猿が登れる木 {x, z, perch}
 
 // 里の小道・田んぼ（地面の色や草の配置に使うので先に決めておく）
@@ -1573,6 +1602,7 @@ const TREE_TYPES = [coniferGeo(1.0), coniferGeo(1.2), coniferGeo(0.85), broadlea
     m.castShadow = SHADOWS;
     scene.add(m);
     obstacles.push({ x, z, r: 0.45, h: 6 * s });
+    treeMeshes.push(m);
     treeSpots.push({ x, z, perch: y + type.perch * s });
     placed++;
   }
@@ -2010,7 +2040,7 @@ function setTOD(t) {
   farMountains.mat.color.copy(farMountains.base).lerp(scene.fog.color, 0.45).lerp(_todA.setHex(0x7A5E86), duskK * 0.35);
   GLOW_MAT.opacity = duskK * 0.55;
   LANTERN_MAT.opacity = duskK * 0.95;
-  vmHemi.color.copy(hemi.color); vmHemi.groundColor.copy(hemi.groundColor); vmHemi.intensity = hemi.intensity + 0.05;
+  vmHemi.color.copy(hemi.color); vmHemi.groundColor.copy(hemi.groundColor); vmHemi.intensity = hemi.intensity * 0.72;
   vmSun.color.copy(sun.color);
 }
 
@@ -2036,10 +2066,10 @@ const vm = (() => {
   const arm = new THREE.Mesh(mergeParts(L), toonMat());
   const kakiMat = toonMat({ emissive: 0x000000 });
   const kaki = new THREE.Mesh(GEO.kaki, kakiMat);
-  kaki.position.set(0, 0.09, -0.065);
-  kaki.scale.setScalar(0.62);
+  kaki.position.set(0, 0.105, -0.07);
+  kaki.scale.setScalar(0.33);
   const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: PART_TEX, color: 0xFFB040, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
-  glow.scale.set(0.9, 0.9, 1);
+  glow.scale.set(0.75, 0.75, 1);
   kaki.add(glow);
   root.add(arm, kaki);
   vmScene.add(root);
@@ -2070,15 +2100,16 @@ function updateVM(dt) {
   let jx = 0, jy = 0;
   if (shake > 0) { jx = rand(-1, 1) * shake * 0.06; jy = rand(-1, 1) * shake * 0.06; }
   if (frozen) { jx += Math.sin(animTime * 50) * 0.008; }
-  const base = touchUI ? [0.27, -0.33, -0.6] : [0.31, -0.3, -0.6];
+  const base = touchUI ? [0.24, -0.25, -0.6] : [0.29, -0.24, -0.6];
   vm.root.position.set(base[0] + bx - vm.swayX + jx, base[1] + by + ty * A - vm.swayY - vm.landK * 0.08 - clamp(player.vy * 0.004, -0.04, 0.04) + jy, base[2] + tz * A);
   vm.root.rotation.set(0.12 + rx * A + vm.swayY * 2, 0.32 - vm.swayX * 2, -0.08 + vm.swayX);
   // 投げた瞬間に手の柿が消え、新しい柿がぽんっと出る
   const hidden = t > 0.42 && t < 0.78;
   vm.kaki.visible = !hidden;
+  vm.kaki.geometry = feverT > 0 ? GOLD_KAKI : GEO.kaki;
   const ready = gauge >= CFG.specialCost;
   const grow = t >= 0.78 && t < 1 ? ease((t - 0.78) / 0.22) : 1;
-  vm.kaki.scale.setScalar(0.62 * grow * (ready ? 1.2 + Math.sin(animTime * 8) * 0.04 : 1));
+  vm.kaki.scale.setScalar(0.33 * grow * (ready ? 1.15 + Math.sin(animTime * 8) * 0.04 : 1));
   vm.kakiMat.emissive.setRGB(ready ? 0.35 + Math.sin(animTime * 8) * 0.15 : 0, ready ? 0.12 : 0, 0);
   vm.glow.material.opacity = ready ? 0.55 + Math.sin(animTime * 8) * 0.2 : 0;
 }
@@ -2796,6 +2827,7 @@ function sfx(n, o) {
   o = o || {};
   if (o.pos) { const c = camera.position, dx = o.pos.x - c.x, dz = o.pos.z - c.z; if (dx * dx + dz * dz > 120 * 120) return; }
   if (o.pos && busy() > 44) return; // 同時発音が多すぎる時は遠くの音から省く
+  duckBGM(n, o);
   AU.trim = (TRIM[n] || 1) * (o.vol || 1);
   try { f(o); } catch (e) { if (window.__sfxErr) window.__sfxErr(n, e); }
   AU.trim = 1;
@@ -2933,11 +2965,14 @@ function buildAudio(ctx) {
   c.threshold.value = -12; c.knee.value = 9; c.ratio.value = 4; c.attack.value = 0.003; c.release.value = 0.2;
   AU.master = G(muted ? 0 : 0.8);
   link(AU.master, c, actx.destination);
-  AU.sfx = G(1); AU.sfx.connect(AU.master);
-  AU.amb = G(0.75); AU.amb.connect(AU.master);
+  AU.se = G(OPT.se / 80); AU.se.connect(AU.master);
+  AU.sfx = G(1); AU.sfx.connect(AU.se);
+  AU.amb = G(0.75); AU.amb.connect(AU.se);
+  AU.bgm = G(OPT.bgm / 100 * 0.9); AU.duck = G(1); link(AU.duck, AU.bgm, AU.master);
+  bgm = new BEAR_MUSIC.Player(actx, AU.duck);
   const rev = actx.createConvolver(); rev.buffer = makeIR(2.6, 2.6);
   AU.revIn = G(1);
-  link(AU.revIn, F('highpass', 200, 0), rev, F('lowpass', 7000, 0), G(0.5), AU.master);
+  link(AU.revIn, F('highpass', 200, 0), rev, F('lowpass', 7000, 0), G(0.5), AU.se);
   AU.ready = true;
 }
 function initAudio() {
@@ -2961,12 +2996,241 @@ function setMasterMute() {
 }
 
 // =====================================================================
+// BGM（作曲データと和楽器の合成。128BPMの16小節＝30秒がゲームの展開と重なる）
+// =====================================================================
+const BEAR_MUSIC = (() => {
+  const SEMI = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+  const midi = (n) => { const m = /^([A-G])([#b]?)(\d)$/.exec(n); return 12 * (+m[3] + 1) + SEMI[m[1]] + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0); };
+  const hz = (m) => 440 * Math.pow(2, (m - 69) / 12);
+  // 1小節＝8分音符8つ。「-」は伸ばす、「.」は休み
+  const parse = (s) => s.trim().split('|').map((b) => {
+    const t = b.trim().split(/\s+/), r = [];
+    t.forEach((x, i) => { if (x === '.' || x === '-') return; let d = 1; while (t[i + d] === '-') d++; r.push([i, midi(x), d]); });
+    return r;
+  });
+  const T = {
+    A: parse('A4 B4 D5 - - - B4 A4 | E5 - D5 B4 A4 - - - | B4 D5 E5 - F#5 - E5 D5 | B4 - - - . . A4 B4 | D5 - D5 E5 F#5 - A5 - | B5 - A5 F#5 E5 - D5 - | E5 - E5 F#5 E5 D5 B4 A4 | D5 - - - - - . .'),
+    B: parse('B5 - - A5 F#5 - E5 - | F#5 - E5 D5 E5 - - - | A5 - - F#5 E5 - D5 - | D5 E5 F#5 - D5 - B4 - | B4 D5 E5 - D5 E5 F#5 - | E5 - F#5 - A5 - - - | D6 - - B5 A5 - F#5 - | E5 - F#5 - E5 - - -'),
+    S: parse('D5 - - Eb5 D5 - A4 - | Bb4 - A4 G4 A4 - - - | D5 - - Eb5 G5 - Eb5 - | D5 - - - . . A4 Bb4 | D5 - Eb5 - G5 - A5 - | Bb5 - A5 G5 A5 - - - | G5 - Eb5 - D5 - Bb4 - | A4 - - - - - - - | D5 - - Eb5 D5 - A4 - | Bb4 - A4 G4 A4 - - - | D5 - - Eb5 G5 - Eb5 - | D5 - - - . . A4 Bb4 | A4 Bb4 D5 Eb5 D5 Bb4 A4 - | Bb4 D5 Eb5 G5 Eb5 D5 Bb4 - | D5 Eb5 G5 A5 G5 Eb5 D5 - | A5 - A5 - A5 - - -')
+  };
+  const CH = { D: [38, 62, 66, 69], A: [33, 61, 64, 69], Bm: [35, 62, 66, 71], G: [31, 62, 67, 71], 'F#m': [30, 61, 66, 69], Dm: [38, 62, 65, 69], Gm: [31, 62, 67, 70], Eb: [39, 63, 67, 70], As: [33, 62, 64, 69] };
+  const PR = { A: ['D', 'A', 'Bm', 'G', 'D', 'G', 'A', 'D'], B: ['G', 'A', 'F#m', 'Bm', 'G', 'A', 'D', 'A'], S: ['Dm', 'Gm', 'Eb', 'Dm', 'Gm', 'Dm', 'Eb', 'As', 'Dm', 'Gm', 'Eb', 'Dm', 'Dm', 'Gm', 'Eb', 'As'] };
+  // koto/fl/bell＝旋律の楽器、arp＝伴奏の細かさ、drum＝打楽器の段階
+  const PLAY = [
+    { form: 'AA', koto: 1, arp: 1, bass: 1, drum: 1 },
+    { form: 'BA', fl: 1, arp: 1, bass: 1, drum: 2, pad: 1 },
+    { form: 'AB', koto: 1, fl: 1, arp: 2, bass: 1, drum: 3 },
+    { form: 'BA', bell: 1, arp: 1, bass: 0.6, drum: 0, pad: 1 },
+    { form: 'AB', koto: 1, fl: 1, arp: 2, bass: 1, drum: 3, pad: 1, harm: 1 },
+    { form: 'S', koto: 1, fl: 1, arp: 2, bass: 1, drum: 4, pad: 1 }
+  ];
+  const SCENES = {
+    title: { bpm: 88, bars: 16, at: () => ({ form: 'AB', koto: 1, fl: 0.5, arp: 1, bass: 0.6, drum: 0, pad: 1 }) },
+    play: { bpm: 128, bars: 96, at: (b) => PLAY[b >> 4] },
+    photo: { bpm: 100, bars: 16, at: () => ({ form: 'BA', bell: 1, arp: 1, bass: 0.7, drum: 1, pad: 1 }) }
+  };
+  const SR = 44100, waves = {};
+  // 琴・三味線：弦をはじいた波形を計算で作り、音の高さごとに使い回す
+  function stringWave(m, bright) {
+    const f = hz(m), P = SR / f, N = Math.floor(P - 0.5), fr = P - 0.5 - N, len = Math.floor(SR * (bright ? 0.7 : 1.9));
+    const line = new Float32Array(len), k = 0.5 * Math.pow(0.001, 1 / (f * (bright ? 0.55 : 2.2)));
+    let lp = 0, mean = 0, pk = 0;
+    for (let i = 0; i < N; i++) { lp += (Math.random() * 2 - 1 - lp) * (bright ? 0.9 : 0.5); line[i] = lp; mean += lp / N; }
+    for (let i = 0; i < N; i++) line[i] -= mean;
+    for (let i = N; i < len; i++) {
+      const j = i - N, a = line[j], b = j > 0 ? line[j - 1] : 0, c = j > 1 ? line[j - 2] : 0;
+      line[i] = k * (a * (1 - fr) + b * fr + b * (1 - fr) + c * fr);
+    }
+    for (let i = 0; i < len; i++) pk = Math.max(pk, Math.abs(line[i]));
+    for (let i = 0; i < len; i++) line[i] *= 0.9 / pk * Math.min(1, (len - i) / (SR * 0.05));
+    return line;
+  }
+  // 太鼓・ふち打ち・当たり鉦も波形にしておき、演奏中は再生するだけにする
+  function drumWave(key) {
+    const len = Math.floor(SR * { don: 0.45, ka: 0.08, kane: 0.2 }[key]), w = new Float32Array(len);
+    let ph = 0, lp = 0;
+    for (let i = 0; i < len; i++) {
+      const t = i / SR, n = Math.random() * 2 - 1;
+      if (key === 'don') { ph += 6.2832 * (52 + 83 * Math.exp(-t * 11)) / SR; lp += (n - lp) * 0.07; w[i] = Math.sin(ph) * 0.85 * Math.exp(-t * 11) + lp * 1.2 * Math.exp(-t * 70); }
+      else if (key === 'ka') { ph += 6.2832 * (820 + 330 * Math.exp(-t * 60)) / SR; w[i] = Math.sin(ph) * 0.2 * Math.exp(-t * 80) + n * 0.2 * Math.exp(-t * 120); }
+      else w[i] = Math.sin(6.2832 * 2650 * t) * 0.08 * Math.exp(-t * 28) + Math.sin(6.2832 * 3990 * t) * 0.05 * Math.exp(-t * 45);
+      w[i] *= Math.min(1, (len - i) / 200);
+    }
+    return w;
+  }
+  // 曲で使う音の高さをすべて洗い出し、処理落ちしないよう1音ずつ準備する
+  function warm() {
+    const q = new Set();
+    for (const k in T) for (const b of T[k]) for (const [, m] of b) { q.add(m + 'k'); if (k !== 'S') q.add(m + 2 + 'k'); }
+    for (const k in CH) for (const m of CH[k].slice(1)) for (const u of [0, 2]) { q.add(m + u + 'k'); q.add(m + u + 's'); q.add(m - 12 + 'k'); if (u) q.add(m + 14 + 's'); }
+    const list = [...q], step = () => {
+      const key = list.shift(); if (!key) return;
+      if (!waves[key]) waves[key] = stringWave(parseInt(key, 10), key.endsWith('s'));
+      setTimeout(step, 12);
+    };
+    setTimeout(step, 300);
+  }
+  class Player {
+    constructor(ctx, dest) {
+      this.ctx = ctx; this.fever = false; this.danger = false; this.cache = {}; this.timer = 0;
+      const c = this.comp = ctx.createDynamicsCompressor();
+      c.threshold.value = -14; c.ratio.value = 3; c.attack.value = 0.005; c.release.value = 0.2;
+      this.out = ctx.createGain(); this.out.gain.value = 0.62; this.level = 0; this.vol = 0.45;
+      this.lp = ctx.createBiquadFilter(); this.lp.type = 'lowpass'; this.lp.frequency.value = 16000;
+      this.lp.connect(c); c.connect(this.out); this.out.connect(dest);
+      const rv = ctx.createConvolver(), n = Math.floor(ctx.sampleRate * 1.1), ir = ctx.createBuffer(2, n, ctx.sampleRate);
+      for (let k = 0; k < 2; k++) { const d = ir.getChannelData(k); let l = 0; for (let i = 0; i < n; i++) { l += (Math.random() * 2 - 1 - l) * 0.45; d[i] = l * Math.pow(1 - i / n, 3); } }
+      rv.buffer = ir; this.rev = ctx.createGain(); this.rev.gain.value = 0.5; this.rev.connect(rv); rv.connect(this.lp);
+      const nb = this.noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate), nd = nb.getChannelData(0);
+      for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+      this.bus = null;
+    }
+    string(m, bright) { return this.sample(m + (bright ? 's' : 'k'), () => stringWave(m, bright)); }
+    sample(key, make) {
+      if (this.cache[key]) return this.cache[key];
+      const w = waves[key] || (waves[key] = make()), b = this.ctx.createBuffer(1, w.length, SR);
+      b.getChannelData(0).set(w);
+      return (this.cache[key] = b);
+    }
+    shot(t, key, vol) { const c = this.ctx, b = c.createBufferSource(), g = c.createGain(); b.buffer = this.sample(key, () => drumWave(key)); g.gain.value = vol; b.connect(g); g.connect(this.drumBus); b.start(t); }
+    v(t, dur, gain, pan, wet) {
+      const c = this.ctx, g = c.createGain(); g.gain.value = gain;
+      let o = g; if (c.createStereoPanner && pan) { o = c.createStereoPanner(); o.pan.value = pan; g.connect(o); }
+      o.connect(this.bus); if (wet) { const w = c.createGain(); w.gain.value = wet; o.connect(w); w.connect(this.revBus); }
+      return g;
+    }
+    pluck(t, m, vol, pan, bright) { const s = this.ctx.createBufferSource(); s.buffer = this.string(m, bright); s.connect(this.v(t, 2, vol, pan, bright ? 0.15 : 0.4)); s.start(t); }
+    osc(t, type, f, dur, a, peak, to) {
+      const c = this.ctx, o = c.createOscillator(), g = c.createGain();
+      o.type = type; o.frequency.setValueAtTime(f, t);
+      g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(peak, t + a);
+      g.gain.setValueAtTime(peak, t + Math.max(a, dur - 0.08)); g.gain.linearRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(to); o.start(t); o.stop(t + dur + 0.02); return o;
+    }
+    hit(t, type, f0, f1, dur, peak, to) {
+      const c = this.ctx, o = c.createOscillator(), g = c.createGain(); o.type = type;
+      o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur * 0.6);
+      g.gain.setValueAtTime(peak, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(g); g.connect(to); o.start(t); o.stop(t + dur + 0.02);
+    }
+    nz(t, type, f, q, dur, peak, to) {
+      const c = this.ctx, s = c.createBufferSource(), b = c.createBiquadFilter(), g = c.createGain();
+      s.buffer = this.noise; b.type = type; b.frequency.value = f; b.Q.value = q;
+      g.gain.setValueAtTime(peak, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); s.connect(b); b.connect(g); g.connect(to); s.start(t, Math.random() * 0.5, dur + 0.05);
+    }
+    flute(t, m, dur, vol) {
+      const o = this.v(t, dur, vol, 0.18, 0.55), f = hz(m), c = this.ctx;
+      const a = this.osc(t, 'sine', f * 0.985, dur, 0.035, 1, o), b = this.osc(t, 'triangle', f * 2, dur, 0.04, 0.1, o);
+      a.frequency.exponentialRampToValueAtTime(f, t + 0.05);
+      if (dur > 0.4) { const l = c.createOscillator(), g = c.createGain(); l.frequency.value = 5.4; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(f * 0.009, t + dur * 0.7); l.connect(g); g.connect(a.frequency); l.start(t); l.stop(t + dur); }
+      this.nz(t, 'bandpass', f, 6, Math.min(0.12, dur), 0.35, o);
+    }
+    bell(t, m, vol) { const o = this.v(t, 1, vol, -0.12, 0.6), f = hz(m); this.hit(t, 'sine', f, f * 0.9999, 1.3, 1, o); this.hit(t, 'sine', f * 3.01, f * 3, 0.35, 0.22, o); }
+    drums(t, s, lv, bar) {
+      const don = (x, v) => this.shot(x, 'don', v), ka = (x, v) => this.shot(x, 'ka', v), kane = (x, v) => this.shot(x, 'kane', v);
+      const e = s * 2; // 8分音符
+      if (lv >= 1) for (const i of [2, 6]) ka(t + e * i, 0.7);
+      if (lv === 1) don(t, 0.55);
+      if (lv === 2) { don(t, 0.8); don(t + e * 3, 0.45); don(t + e * 4, 0.7); }
+      if (lv >= 3) { don(t, 1); don(t + e * 3, 0.6); don(t + e * 4, 0.85); don(t + s * 14, 0.5); for (let i = 0; i < 8; i++) kane(t + e * i, i % 2 ? 1 : 0.5); }
+      if (lv >= 4) { don(t + e * 2, 0.6); don(t + e * 6, 0.7); ka(t + s * 5, 0.5); ka(t + s * 13, 0.6); }
+      if (lv >= 2 && bar % 8 === 7) for (let i = 0; i < 8; i++) don(t + s * (8 + i), 0.25 + i * 0.08);
+    }
+    bar(t, name, bar, stretch) {
+      const sc = SCENES[name], a = sc.at(bar), s = 60 / sc.bpm / 4 * (stretch || 1), e = s * 2, B = s * 16, fv = this.fever && name === 'play' && a.form !== 'S';
+      const th = a.form === 'S' ? 'S' : a.form[(bar % 16) >> 3], i = th === 'S' ? bar % 16 : bar % 8, up = fv ? 2 : 0;
+      const c = CH[PR[th][i]].map((x) => x + up), mel = T[th][i];
+      for (const [p, m0, d] of mel) {
+        const x = t + p * e, m = m0 + up, dur = d * e * 0.94;
+        if (a.koto) { this.pluck(x, m, 0.5 * a.koto, -0.15); if (d >= 4 && a.koto) this.pluck(x + e * 2, m, 0.2, 0.2); }
+        if (a.fl) this.flute(x, m + (th === 'S' || a.koto ? 0 : 0), dur, 0.17 * a.fl);
+        if (a.bell) this.bell(x, m + (name === 'photo' ? 12 : 0), 0.2);
+        if (a.harm || fv) { const h = c.slice(1).map((q) => { while (q > m - 3) q -= 12; return q; }).sort((q, r) => r - q)[0]; this.pluck(x, h, 0.22, 0.25); }
+        if (fv) this.bell(x, m + 12, 0.09);
+      }
+      const up8 = [1, 2, 3, 2, 1, 2, 3, 2];
+      if (a.arp) for (let k = 0; k < 8; k++) if (a.arp > 1 || k % 2 || name !== 'play') this.pluck(t + k * e, c[up8[k]] - (name === 'play' ? 0 : 12), a.arp > 1 ? 0.15 : 0.17, 0.4, a.arp > 1);
+      if (fv) for (let k = 0; k < 16; k++) this.pluck(t + k * s, c[1 + (k % 3)] + 12, 0.08, -0.45, true);
+      if (a.bass) {
+        const pat = a.form === 'S' ? [0, 1, 2, 3, 4, 5, 6, 7] : name === 'play' ? [0, 3, 4, 6] : [0, 4];
+        const o = this.v(t, B, 0.3 * a.bass, 0, 0);
+        pat.forEach((k, n) => { const f = hz(c[0] + (n % 2 && a.form !== 'S' ? 7 : 0)), d = Math.min(e * 1.6, ((pat[n + 1] || 8) - k) * e) * 0.9; this.osc(t + k * e, 'triangle', f, d, 0.008, 0.8, o); this.osc(t + k * e, 'sine', f * 2, d, 0.008, 0.22, o); });
+      }
+      if (a.pad) { const o = this.v(t, B, 0.045 * a.pad, -0.1, 0.5); for (const m of c.slice(1)) { this.osc(t, 'triangle', hz(m), B, 0.25, 1, o); this.osc(t, 'sine', hz(m) * 1.004, B, 0.3, 0.8, o); } }
+      if (a.drum) this.drums(t, s, Math.min(4, a.drum + (fv ? 1 : 0)), bar);
+      if (this.danger) { const o = this.v(t, 1, 1, 0, 0); for (const k of [0, 1.2, 4, 5.2]) this.hit(t + k * e, 'sine', 70, 42, 0.2, 0.6, o); }
+      return B;
+    }
+    begin() { const c = this.ctx; this.bus = c.createGain(); this.bus.connect(this.lp); this.drumBus = c.createGain(); this.drumBus.connect(this.bus); this.revBus = c.createGain(); this.revBus.connect(this.rev); }
+    // clock を渡すと、ゲーム内の時間に合わせてテンポをわずかに（±4%まで）調整する
+    play(name, clock) {
+      this.stop(); this.begin(); this.name = name; this.clock = clock || null;
+      const B = 240 / SCENES[name].bpm, bars = SCENES[name].bars, now = this.ctx.currentTime, e = clock ? clock() : 0;
+      this.n = clock ? Math.ceil(e / B - 0.05) : 0;
+      this.next = now + Math.max(0.06, clock ? this.n * B - e : 0.06);
+      const tick = () => {
+        const c = this.ctx;
+        if (c.state !== 'running') return;
+        while (this.next < c.currentTime + 0.4) {
+          if (this.next < c.currentTime) this.next = c.currentTime + 0.04;
+          let k = 1;
+          if (this.clock) {
+            const late = this.clock() + (this.next - c.currentTime) - this.n * B;
+            if (Math.abs(late) > B) this.n = Math.max(0, this.n + Math.round(late / B)); else k = 1 - Math.max(-0.04, Math.min(0.04, late / B * 0.5));
+            if (this.n >= bars) { this.next += B; return; }
+          }
+          this.lp.frequency.setTargetAtTime(this.danger ? 1500 : 16000, this.next, 0.15);
+          this.next += this.bar(this.next, name, this.n, k);
+          this.n++; if (!this.clock) this.n %= bars;
+        }
+      };
+      tick(); this.timer = setInterval(tick, 80);
+    }
+    stop() {
+      clearInterval(this.timer); this.timer = 0;
+      if (this.bus) { const t = this.ctx.currentTime, b = this.bus, r = this.revBus; b.gain.setTargetAtTime(0, t, 0.05); r.gain.setTargetAtTime(0, t, 0.05); setTimeout(() => { b.disconnect(); r.disconnect(); }, 400); this.bus = null; }
+    }
+  }
+  return { Player, SCENES, warm };
+})();
+BEAR_MUSIC.warm();
+let bgm = null, bgmScene = '', bgmWait = 0;
+// 画面に合った曲へ切り替える。プレイ中はゲーム内の時計に合わせて演奏する
+function updateBGM(dt) {
+  if (!bgm || !actx) return;
+  bgmWait = Math.max(0, bgmWait - dt);
+  const want = state === 'title' || !$('settings').classList.contains('hidden') ? 'title' : state === 'playing' ? 'play' : state === 'photo' || (state === 'over' && bgmWait <= 0) ? 'photo' : '';
+  bgm.fever = feverT > 0; bgm.danger = state === 'playing' && hp <= 30;
+  if (want === bgmScene) return;
+  bgmScene = want;
+  if (want) bgm.play(want, want === 'play' ? () => elapsed : null); else bgm.stop();
+}
+// 大事な効果音の間だけBGMを下げる
+const DUCK = { boom: 1.2, special: 0.8, horagai: 2.2, katana: 1.6, polar: 1.8, kintaro: 1.6, victory: 1.8, fanfare: 1.6, bite: 0.8, start: 0.9 };
+function duckBGM(n, o) {
+  if (!DUCK[n] || !AU.bgm) return;
+  if (o.pos && spatial(o.pos).g < 0.25) return;
+  const g = AU.duck.gain, t = actx.currentTime;
+  g.cancelScheduledValues(t); g.setTargetAtTime(0.4, t, 0.04); g.setTargetAtTime(1, t + DUCK[n], 0.35);
+}
+
+// 設定（端末に保存）
+const OPT = { bgm: 50, se: 80, sens: 100, fx: 1 };
+try { const s = JSON.parse(localStorage.getItem('iLoveBearOpt') || '{}'); for (const k in OPT) if (typeof s[k] === 'number' && isFinite(s[k])) OPT[k] = s[k]; } catch (e) {}
+function applyVolume() {
+  if (!AU.bgm) return;
+  const t = actx.currentTime;
+  AU.bgm.gain.setTargetAtTime(OPT.bgm / 100 * 0.9, t, 0.03);
+  AU.se.gain.setTargetAtTime(OPT.se / 80, t, 0.03);
+}
+
+// =====================================================================
 // ゲーム状態
 // =====================================================================
 let state = 'title';
 let elapsed = 0, remaining = CFG.duration;
 let score = 0, polarCount = 0, hp = 100, gauge = 0, hiveHits = 0, allyCount = 0;
 let comboN = 0, comboTimer = 0, feverG = 0, feverT = 0, slowT = 0;
+let friends = 0, guardPts = 0, bestCombo = 0; // 仲良くなった頭数・守って得た点・最大コンボ
 const photoFriends = [];
 // ベストスコアは難易度ごとに保存（中級は以前の記録を引き継ぐ）
 function loadBest(lv) {
@@ -2991,7 +3255,7 @@ let crowRespawnAt = -1, crowToastShown = false, samuraiOut = false;
 // HUD
 // =====================================================================
 const el = {
-  hud: $('hud'), time: $('time'), timePill: $('time-pill'), score: $('score'), allies: $('allies'), hive: $('hive'), combo: $('combo'), feverFill: $('fever-fill'), feverState: $('fever-state'), feverBox: $('fever-box'),
+  hud: $('hud'), time: $('time'), timePill: $('time-pill'), score: $('score'), allies: $('allies'), hive: $('hive'), combo: $('combo'), friends: $('friends'), feverFill: $('fever-fill'), feverState: $('fever-state'), feverBox: $('fever-box'),
   hpFill: $('hp-fill'), hpNum: $('hp-num'), spFill: $('sp-fill'), spBox: $('sp-box'), radar: $('radar'),
   crosshair: $('crosshair'), hitmark: $('hitmark'), toasts: $('toasts'), freeze: $('freeze'), freezeT: $('freeze-t'),
   vignette: $('vignette'), touch: $('touch'), pauseBtn: $('pause-btn'), title: $('title'), pause: $('pause'), over: $('over'),
@@ -3003,14 +3267,31 @@ function setText(node, key, v) { if (hudCache[key] !== v) { hudCache[key] = v; n
 function bump(node, k) {
   if (node && node.animate) node.animate([{ transform: 'scale(' + (k || 1.3) + ')' }, { transform: 'scale(1)' }], { duration: 320, easing: 'cubic-bezier(.2,1.4,.4,1)' });
 }
+// お知らせは左上に1件ずつ。重なった時は順番に短く見せる
+const toastQ = [];
+let toastBusy = false;
 function toast(msg) {
+  if (toastQ.length >= 4) toastQ.shift();
+  toastQ.push(msg);
+  if (!toastBusy) nextToast();
+}
+function nextToast() {
+  const msg = toastQ.shift();
+  toastBusy = msg != null;
+  if (!toastBusy) return;
   const d = document.createElement('div');
   d.className = 'toast';
   d.textContent = msg;
   el.toasts.appendChild(d);
-  while (el.toasts.children.length > 3) el.toasts.removeChild(el.toasts.firstChild);
-  setTimeout(() => { if (d.parentNode) d.parentNode.removeChild(d); }, 2700);
+  const t0 = performance.now(), tick = setInterval(() => {
+    const t = performance.now() - t0;
+    if (d.parentNode && t < (toastQ.length ? 1500 : 2600)) return;
+    clearInterval(tick);
+    if (d.parentNode) d.parentNode.removeChild(d);
+    nextToast();
+  }, 100);
 }
+function clearToasts() { toastQ.length = 0; el.toasts.innerHTML = ''; }
 let hitTimer = 0, lastSec = 999;
 function hitMarker() {
   el.hitmark.classList.add('on');
@@ -3032,10 +3313,11 @@ function updateHUD() {
   const warn = remaining <= 30;
   if (hudCache.warn !== warn) { hudCache.warn = warn; el.timePill.classList.toggle('warn', warn); }
   if (el.feverFill) { el.feverFill.style.width = (feverT > 0 ? 100 : feverG) + '%'; el.feverBox.classList.toggle('fever-on', feverT > 0); setText(el.feverState, 'feverState', feverT > 0 ? Math.ceil(feverT) + '秒' : ''); }
-  if (el.combo) { const on = comboN >= 2 && state === 'playing'; el.combo.classList.toggle('hidden', !on); if (on) setText(el.combo, 'combo', '✨ ' + comboN + ' コンボ'); }
+  if (el.combo) { const on = comboN >= 2 && state === 'playing'; el.combo.classList.toggle('hidden', !on); if (on) setText(el.combo, 'combo', comboN + ' コンボ' + (comboMul() > 1 ? '　得点×' + comboMul() : '')); }
   const sc = String(score);
   if (hudCache.score != null && hudCache.score !== sc) bump(el.score.parentNode, 1.35);
   setText(el.score, 'score', sc);
+  setText(el.friends, 'friends', String(friends));
   setText(el.allies, 'allies', String(allyCount));
   setText(el.hive, 'hive', String(hiveHits));
   if (hudCache.hp !== hp) {
@@ -3155,6 +3437,16 @@ function spawnBear(polar) {
   return true;
 }
 function disposeSprite(sp) { if (sp) { sp.material.map.dispose(); sp.material.dispose(); } }
+const comboMul = () => Math.min(3, 1 + 0.5 * Math.floor(comboN / 5));
+// 得点を加えて、その場に「+点」を出す。守りの得点にもコンボとフィーバーの倍率がかかる
+function addScore(base, p, color, guard) {
+  const v = Math.round(base * comboMul() * (feverT > 0 ? 2 : 1));
+  score += v;
+  if (guard) guardPts += v;
+  popText(p, '+' + v, color);
+}
+function bumpCombo() { comboN++; comboTimer = 6; bestCombo = Math.max(bestCombo, comboN); }
+function slowMo() { if (OPT.fx) slowT = 0.25; } // 見せ場だけ、ほんの一瞬
 function hitBear(b, src) {
   const u = b.userData;
   if (u.gentle) return;
@@ -3165,11 +3457,11 @@ function hitBear(b, src) {
     hearts(bearCenter(b, _tmpA), 0xB3E5FC);
     if (u.hpBar) drawHp(u.hpBar, Math.max(0, u.hp / CFG.polarHP));
     sfxAt('hitBig', b.position);
-    if (u.hp <= 0.001) makeGentle(b);
+    if (u.hp <= 0.001) makeGentle(b, src);
   } else if (src === 'bee') {
     // 普通の熊は蜂3匹で仲良し（途中経過をバーで表示）
     u.beeHits = (u.beeHits || 0) + 1;
-    if (u.beeHits >= CFG.bearBeeHits) makeGentle(b);
+    if (u.beeHits >= CFG.bearBeeHits) makeGentle(b, src);
     else {
       if (!u.hpBar) { u.hpBar = makeHpSprite(2.4, 0.8); b.add(u.hpBar); }
       drawHp(u.hpBar, 1 - u.beeHits / CFG.bearBeeHits);
@@ -3177,17 +3469,18 @@ function hitBear(b, src) {
     }
   } else {
     if (src === 'kaki' || src === 'axe') sfxAt('hit', b.position);
-    makeGentle(b);
+    makeGentle(b, src);
   }
   if (src === 'kaki' || src === 'special') hitMarker();
 }
 function startFever() {
   feverT = 20; feverG = 0;
-  toast('🔥 フィーバータイム！ 20秒 スコア2倍・柿が金色に！');
+  slowMo();
+  toast('✨ フィーバー！ 20秒間 得点2倍');
   buzz([30, 40, 30]);
   sfx('fanfare');
 }
-function makeGentle(b) {
+function makeGentle(b, src) {
   const u = b.userData;
   u.gentle = true; u.gT = 0;
   // 顔が笑顔に、毛色がピンク（シロクマは水色）に変わる
@@ -3201,15 +3494,20 @@ function makeGentle(b) {
   hearts(c, 0xFF6FB5);
   burst(c, [0xFF80AB, 0xFFF59D, 0xFFFFFF], 10, 5, 0.12, 0.8);
   sparkle(c, 0xFFF59D, 6, 0.8 * u.s);
-  comboN++; comboTimer = 6;
-  if (feverT <= 0) { feverG = Math.min(100, feverG + (u.polar ? 26 : 13)); if (feverG >= 100) startFever(); }
-  if (comboN >= 5 && comboN % 5 === 0) toast('✨ ' + comboN + 'コンボ！');
-  const add = (u.polar ? 2 : 1) * (feverT > 0 ? 2 : 1);
-  popText(_tmpB.set(c.x, c.y + 1.1 * u.s, c.z), '+' + add, u.polar ? '#7FE3FF' : '#FF6FB5');
-  score += add;
+  friends++;
+  const pop = _tmpB.set(c.x, c.y + 1.1 * u.s, c.z), col = u.polar ? '#7FE3FF' : '#FF6FB5';
+  if (src === 'axe') {
+    // 金太郎が仲良くした分は基本点だけ（コンボやフィーバーは自分の投げた分で伸ばす）
+    score += u.polar ? 4 : 2;
+    popText(pop, '+' + (u.polar ? 4 : 2), col);
+  } else {
+    bumpCombo();
+    addScore(u.polar ? 4 : 2, pop, col);
+    if (feverT <= 0) { feverG = Math.min(100, feverG + (u.polar ? 14 : 7)); if (feverG >= 100) startFever(); }
+    buzz(u.polar ? [18, 30, 18] : 10);
+    if (u.polar) slowMo();
+  }
   photoFriends.push({ polar: u.polar, s: u.s });
-  buzz(u.polar ? [18, 30, 18] : 10);
-  slowT = Math.max(slowT, 0.45);
   burst(c, [0xFF6FB5, 0xFFD54F, 0xFFFFFF], 14, 6, 0.12, 0.9);
   const wasReady = gauge >= CFG.specialCost;
   gauge = Math.min(CFG.specialCost, gauge + (u.polar ? 2 : 1));
@@ -3239,6 +3537,7 @@ function animBear(b, u, dist, dt) {
   const q = Math.sin(u.squash * Math.PI) * 0.22;
   R.body.scale.set(1 + q * 0.6, 1 - q, 1 + q * 0.6);
 }
+function t0Outline(u, vis) { const ch = u.vis !== vis; u.vis = vis; return ch; }
 function updateBears(dt) {
   const pp = player.pos;
   for (let i = bears.length - 1; i >= 0; i--) {
@@ -3246,6 +3545,9 @@ function updateBears(dt) {
     if (u.gentle) {
       // 色が変わって喜んだあと、ふわっと消える
       u.gT += dt;
+      const vis = blocksView(b.position, 3 + 2 * s) ? 0.3 : 1;
+      if (t0Outline(u, vis)) rigOutline(b, vis === 1 && !u.faded);
+      u.mat.opacity = vis;
       const gy = terrainH(b.position.x, b.position.z), R = b.rig.parts, t = u.gT, wv = Math.sin(t * 16);
       // 喜んでぴょんぴょん跳ね、こちらを向いて両手をふる
       R.armL.rotation.set(-2.6 + wv * 0.35, 0, -0.35 - wv * 0.2);
@@ -3263,7 +3565,7 @@ function updateBears(dt) {
         // ハートをこぼしながら、ふわっと空へ消えていく
         const k = clamp((t - 1.0) / 1.1, 0, 1);
         if (!u.faded) { u.faded = true; rigOutline(b, false); if (b.blob) b.blob.visible = false; }
-        u.mat.opacity = 1 - k;
+        u.mat.opacity = (1 - k) * vis;
         b.position.y = gy + ease(k) * 1.4 * s;
         b.scale.setScalar(s * (1 - 0.3 * k));
         b.rotation.y += dt * 3 * k;
@@ -3365,7 +3667,7 @@ function throwOrigin() {
 function throwKaki() {
   const o = throwOrigin();
   const dir = aimDir(o, CFG.kakiSpeed, assistDeg());
-  const m = new THREE.Mesh(GEO.kaki, feverT > 0 ? MAT_GOLD : MAT.toon);
+  const m = new THREE.Mesh(feverT > 0 ? GOLD_KAKI : GEO.kaki, feverT > 0 ? MAT_GOLD : MAT.toon);
   m.position.copy(o).addScaledVector(dir, 0.6);
   m.rotation.set(rand(0, 6), rand(0, 6), 0);
   m.castShadow = SHADOWS;
@@ -3505,11 +3807,13 @@ function explode(p, radius, src) {
   if (src === 'special') for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2; emit(PT.HEART, p.x, p.y + 0.5, p.z, Math.cos(a) * 5, rand(3, 5), Math.sin(a) * 5, 0xFF7AB8, 0.6, 1.2, -4, { grow: 0.1, drag: 1.5, rot: 0, spin: 0 }); }
   sfxAt('boom', p, { big: src === 'special' });
   if (Math.hypot(p.x - player.pos.x, p.z - player.pos.z) < 40) shake = 0.45;
+  const before = friends;
   for (const b of bears) {
     if (b.userData.gentle) continue;
     const extra = b.userData.polar ? 1.5 : 0;
     if (Math.hypot(b.position.x - p.x, b.position.z - p.z) < radius + extra) hitBear(b, src);
   }
+  if (src === 'special' && friends - before >= 3) slowMo();
   // イノシシに効くのはプレイヤーの攻撃（必殺技）だけ
   if (src === 'special') {
     for (const g of boars) if (!g.userData.fleeing && Math.hypot(g.position.x - p.x, g.position.z - p.z) < radius) hitBoar(g, Math.ceil(CFG.boarHP / 2));
@@ -3604,9 +3908,17 @@ function removeKintaro(k) {
   kintaros.forEach((o, n) => { o.userData.slot = n; });
   allyCount = kintaros.length;
 }
+const KIN_POS = [[0.85, 5], [-0.85, 5], [1.5, 4], [-1.5, 4], [2.2, 4], [-2.2, 4], [Math.PI, 4]];
+// 目の前（近くて画面の中央寄り）にいるか
+function blocksView(p, r) {
+  const dx = p.x - player.pos.x, dz = p.z - player.pos.z, d = Math.hypot(dx, dz);
+  return d < 1 || (d < r && (-dx * Math.sin(yaw) - dz * Math.cos(yaw)) / d > 0.75);
+}
 function updateKintaros(dt) {
   for (const k of kintaros) {
-    const u = k.userData, R = k.rig.parts;
+    const u = k.userData, R = k.rig.parts, near = blocksView(k.position, 4.5);
+    if (near !== !!u.near) { u.near = near; rigSetMat(k, near ? MAT.fade : MAT.toon); rigOutline(k, !near); }
+    u.hpBar.visible = !near && u.hp < CFG.kintaroHP;
     // イノシシに突き飛ばされて、ふらふら中（目を回して頭の上に星）
     if (u.stun > 0) {
       u.stun -= dt;
@@ -3634,8 +3946,9 @@ function updateKintaros(dt) {
       const d = k.position.distanceToSquared(b.position);
       if (d < bd) { bd = d; target = b; }
     }
-    const a = u.slot * 2.1 + 0.6;
-    _tmpA.set(player.pos.x + Math.cos(yaw + Math.PI / 2 + a) * 3.5, 0, player.pos.z + Math.sin(yaw + Math.PI / 2 + a) * 3.5);
+    // プレイヤーの正面を空けて、左右と後ろに並ぶ
+    const [fa, fr] = KIN_POS[u.slot % KIN_POS.length], ka = yaw + fa;
+    _tmpA.set(player.pos.x - Math.sin(ka) * fr, 0, player.pos.z - Math.cos(ka) * fr);
     const dx = _tmpA.x - k.position.x, dz = _tmpA.z - k.position.z, d = Math.hypot(dx, dz);
     let moving = false;
     if (d > 1.5) {
@@ -3714,6 +4027,8 @@ function hitBoar(g, dmg) {
   if (u.hp <= 0) {
     u.fleeing = true; u.t = 0;
     if (u.hpBar) { g.remove(u.hpBar); disposeSprite(u.hpBar); u.hpBar = null; }
+    bumpCombo();
+    addScore(PTS.boar, _tmpB.set(g.position.x, g.position.y + 1.9, g.position.z), '#FFD54F', true);
     toast('🐗 イノシシを追い払った！');
   } else {
     // 体力バー（ひるまずに突撃を続ける）
@@ -3849,7 +4164,9 @@ function shootCrow(c) {
   sfxAt('crowHit', c.position);
   burst(c.position, [0x1C1C22, 0x37373F], 10, 4, 0.12, 0.7, -6);
   crowRespawnAt = elapsed + CFG.crowRespawn;
-  toast('🐦‍⬛ カラスを撃ち落とした！（蜂が3匹以上なら5秒後にまた来る）');
+  bumpCombo();
+  addScore(PTS.crow, _tmpB.copy(c.position), '#FFD54F', true);
+  toast('🐦‍⬛ カラスを追い払った！');
 }
 function manageCrows() {
   let alive = 0;
@@ -3949,6 +4266,9 @@ function hitSamurai(s, dmg) {
     u.dead = true; u.t = 0;
     s.remove(u.hpBar); disposeSprite(u.hpBar); u.hpBar = null;
     burst(_tmpA.set(s.position.x, s.position.y + 1.1, s.position.z), [0xFFD54F, 0xFFFFFF, 0x283593], 18, 6, 0.15, 0.9);
+    bumpCombo();
+    addScore(PTS.samurai, _tmpB.set(s.position.x, s.position.y + 2.6, s.position.z), '#FFD54F', true);
+    slowMo();
     toast('⚔️ 侍を倒した！お見事！');
     sfx('victory');
   }
@@ -4153,6 +4473,7 @@ let mouseFire = false, touchFire = false, touchUI = false;
 let lockWanted = false;
 
 function applyLook(dx, dy, s) {
+  s *= OPT.sens / 100;
   yaw -= dx * s;
   pitch = clamp(pitch - dy * s, -1.35, 1.35);
 }
@@ -4165,6 +4486,7 @@ function tryJump() {
 
 // キーボード・マウス
 window.addEventListener('keydown', (e) => {
+  if (!$('settings').classList.contains('hidden')) { if (e.code === 'Escape') $('settings').classList.add('hidden'); return; }
   keys[e.code] = true;
   if (e.code === 'Space') { e.preventDefault(); tryJump(); }
   if (e.code === 'KeyE') throwSpecial();
@@ -4328,7 +4650,7 @@ function pollPad(dt) {
   if (lx || ly || rx || ry || gp.buttons.some(b => b.pressed)) lastInput = 'pad';
   if (state === 'playing') {
     pad.mx = lx; pad.my = ly;
-    if (rx || ry) { yaw -= curve(rx) * CFG.padLook * dt; pitch = clamp(pitch - curve(ry) * CFG.padLook * 0.7 * dt, -1.35, 1.35); }
+    if (rx || ry) { const k = CFG.padLook * OPT.sens / 100 * dt; yaw -= curve(rx) * k; pitch = clamp(pitch - curve(ry) * k * 0.7, -1.35, 1.35); }
     pad.fire = btn(0) || btn(5) || btn(7);
     if (edge(1)) tryJump();
     if (edge(2) || edge(4)) throwSpecial();
@@ -4339,7 +4661,9 @@ function pollPad(dt) {
       if (edge(14)) selectDifficulty(diffLv - 1);
       if (edge(15)) selectDifficulty(diffLv + 1);
     }
-    if (edge(0) || edge(9)) {
+    if (state === 'photo') { if (edge(0)) savePhoto(); else if (edge(1) || edge(9)) exitPhoto(); }
+    else if (state === 'over' && edge(2)) enterPhoto();
+    else if (edge(0) || edge(9)) {
       if (state === 'title' || state === 'over') startGame();
       else if (state === 'paused') resumeGame();
     }
@@ -4411,11 +4735,12 @@ function updateCamera(dt) {
   const hs = Math.hypot(player.vel.x, player.vel.z);
   const bob = player.grounded ? Math.sin(bobPhase * 2) * 0.05 * Math.min(1, hs / CFG.moveSpeed) : 0;
   camera.position.set(p.x, p.y + CFG.eye + bob, p.z);
+  if (!OPT.fx) shake = Math.min(shake, 0);
   let sx = 0, syy = 0;
   if (shake > 0) { shake -= dt; const k = shake * 0.25; sx = rand(-k, k); syy = rand(-k, k); }
   if (frozen) { sx += Math.sin(animTime * 40) * 0.01; }
   camera.rotation.set(pitch + syy * 0.3, yaw + sx * 0.3, 0);
-  const targetFov = slowT > 0 ? 63 : 72;
+  const targetFov = slowT > 0 ? 67 : 72;
   if (Math.abs(camera.fov - targetFov) > 0.05) { camera.fov = damp(camera.fov, targetFov, 10, dt); camera.updateProjectionMatrix(); }
 }
 
@@ -4471,7 +4796,7 @@ function runEvents() {
 function update(dt) {
   elapsed += dt;
   if (comboTimer > 0) { comboTimer -= dt; if (comboTimer <= 0) comboN = 0; }
-  if (feverT > 0) feverT -= dt; else if (feverG > 0) feverG = Math.max(0, feverG - dt * 1.5);
+  if (feverT > 0) feverT -= dt; else if (feverG > 0) feverG = Math.max(0, feverG - dt * 0.5);
   remaining -= dt;
   if (remaining <= 0) { remaining = 0; updateHUD(); endGame('time'); return; }
   // 残り10秒は拍子木でカウント
@@ -4514,6 +4839,7 @@ function resetWorld() {
   elapsed = 0; remaining = CFG.duration;
   score = 0; polarCount = 0; hp = 100; gauge = 0; hiveHits = 0; allyCount = 0;
   comboN = 0; comboTimer = 0; feverG = 0; feverT = 0; slowT = 0; photoFriends.length = 0;
+  friends = 0; guardPts = 0; bestCombo = 0;
   waveSize = 0; waveNum = 0; waveTimer = -1; npcPairs = 1; npcTimer = 0.5; nextPolar = CFG.polarInterval; nextBoar = -1;
   kintaroEvents.forEach(e => { e.done = false; });
   frozen = false; freezeUntil = 0; shake = 0; hiveShake = 0; lastSec = 999;
@@ -4538,6 +4864,7 @@ function showOnly(name) {
 }
 function startGame() {
   initAudio();
+  clearToasts();
   resetWorld();
   state = 'playing';
   sfx('start');
@@ -4577,9 +4904,16 @@ function resumeGame() {
 }
 /* ---------------- 記念写真モード ---------------- */
 const photoCast = [];
+// 撮影の間だけ、手前の木と残っている敵や仲間を片づける
+function stageForPhoto(on) {
+  const cx = CFG.kakiTree.x, cz = CFG.kakiTree.z;
+  for (const t of treeMeshes) if (Math.abs(t.position.x - cx) < 15 && t.position.z > cz - 3 && t.position.z < cz + 22) t.visible = !on;
+  for (const list of [bears, kintaros, monkeys, crabs, bees, crows, boars, samurais, kakis, axes, specials]) for (const m of list) m.visible = !on;
+}
 function enterPhoto() {
   if (!photoFriends.length) { toast('まだ仲良しの熊がいない…'); return; }
   state = 'photo';
+  stageForPhoto(true);
   el.over.classList.add('hidden');
   $('photo').classList.remove('hidden');
   const cx = CFG.kakiTree.x, cz = CFG.kakiTree.z, list = photoFriends.slice(-12), n = list.length;
@@ -4593,7 +4927,7 @@ function enterPhoto() {
     m.userData.baseY = m.position.y; m.userData.ph = i * 0.9;
     scene.add(m); photoCast.push(m);
   });
-  $('photo-cap').textContent = 'I Love Bear 🐻 なかよし ' + photoFriends.length + '頭 ・ スコア ' + score + ' ・ ' + new Date().toLocaleDateString('ja-JP');
+  $('photo-cap').textContent = photoText();
   sfx('fanfare');
 }
 function photoCam(dt) {
@@ -4611,21 +4945,55 @@ function photoCam(dt) {
   if (Math.random() < dt * 2 && photoCast.length) { const m = photoCast[Math.floor(Math.random() * photoCast.length)]; hearts(new THREE.Vector3(m.position.x, m.position.y + 2.4, m.position.z), 0xFF8FC8); }
 }
 function exitPhoto() {
-  for (const m of photoCast) { scene.remove(m); }
+  for (const m of photoCast) { scene.remove(m); m.rig.meshes[0].material.dispose(); }
+  stageForPhoto(false);
   photoCast.length = 0;
   $('photo').classList.add('hidden');
   camera.fov = 72; camera.updateProjectionMatrix();
   state = 'over';
   showOnly('over');
 }
-function savePhoto() {
+// 枠と文字を写真そのものに描き込んで保存する
+function photoCanvas() {
   renderer.render(scene, camera);
-  const a = document.createElement('a');
-  a.href = renderer.domElement.toDataURL('image/png');
-  a.download = 'i-love-bear-photo.png';
-  a.click();
-  buzz(25);
-  toast('📷 写真を保存しました');
+  const src = renderer.domElement, w = src.width, hh = src.height, u = Math.min(w, hh) / 100, pad = u * 3.2, foot = u * 13;
+  const c = document.createElement('canvas'); c.width = w; c.height = hh;
+  const x = c.getContext('2d');
+  x.fillStyle = '#FFF8EC'; x.fillRect(0, 0, w, hh);
+  const iw = w - pad * 2, ih = hh - pad - foot, sc = Math.max(iw / w, ih / hh), sw = iw / sc, sh = ih / sc;
+  x.drawImage(src, (w - sw) / 2, (hh - sh) * 0.6, sw, sh, pad, pad, iw, ih);
+  const f = (n) => '900 ' + n + 'px "Hiragino Maru Gothic ProN","Hiragino Sans","M PLUS Rounded 1c",sans-serif';
+  const cy = hh - foot / 2, gap = u * 2;
+  x.textBaseline = 'middle';
+  x.fillStyle = '#D84315'; x.font = f(u * 5.4); x.fillText('I ♥ Bear', pad + gap, cy);
+  x.textAlign = 'right'; x.fillStyle = '#4E342E';
+  let fs = u * 3.8; const txt = photoText(), room = w - (pad + gap) * 2 - u * 32;
+  x.font = f(fs); const tw = x.measureText(txt).width;
+  if (tw > room) { fs *= room / tw; x.font = f(fs); }
+  x.fillText(txt, w - pad - gap, cy);
+  return c;
+}
+function photoText() { return DIFFS[diffLv].name + '・なかよし ' + friends + '頭・' + score + '点・' + new Date().toLocaleDateString('ja-JP'); }
+function savePhoto() {
+  photoCanvas().toBlob((blob) => {
+    if (!blob) { toast('写真を保存できませんでした'); return; }
+    const name = 'i-love-bear-photo.png', download = () => {
+      const a = document.createElement('a'), url = URL.createObjectURL(blob);
+      a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+      toast('📷 写真を保存しました');
+    };
+    buzz(25);
+    // スマホは共有画面から「写真に保存」できる
+    try {
+      const file = new File([blob], name, { type: 'image/png' });
+      if (touchUI && navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file] }).catch((e) => { if (e.name !== 'AbortError') download(); });
+        return;
+      }
+    } catch (e) {}
+    download();
+  }, 'image/png');
 }
 function endGame(reason) {
   if (state !== 'playing') return;
@@ -4633,6 +5001,10 @@ function endGame(reason) {
   lockWanted = false;
   if (document.pointerLockElement) document.exitPointerLock();
   mouseFire = touchFire = false;
+  bgmWait = 4.5;
+  clearToasts();
+  const kinBonus = reason === 'time' ? kintaros.length * PTS.kintaro : 0;
+  score += kinBonus;
   const newBest = score > best && score > 0;
   if (score > best) { best = score; saveBest(diffLv, best); }
   sfx(reason === 'hp' ? 'fail' : 'timeup');
@@ -4640,6 +5012,11 @@ function endGame(reason) {
   $('over-title').textContent = reason === 'hp' ? 'やる気がなくなった…' : 'タイムアップ！';
   $('final-score').textContent = score;
   $('final-polar').textContent = polarCount;
+  $('final-friends').textContent = friends;
+  $('final-combo').textContent = bestCombo;
+  $('final-guard').textContent = guardPts;
+  $('final-kin').textContent = kinBonus;
+  $('final-new').classList.toggle('hidden', !newBest);
   $('final-best').textContent = best;
   $('best-title').textContent = best;
   showOnly('over');
@@ -4649,7 +5026,7 @@ function goTitle() {
   resetWorld();
   for (const k of kintaros) disposeSprite(k.userData.hpBar);
   clearList(kintaros); allyCount = 0; nextBoar = -1;
-  el.toasts.innerHTML = '';
+  clearToasts();
   $('best-title').textContent = best;
   showOnly('title');
 }
@@ -4664,11 +5041,33 @@ $('quit-btn').addEventListener('click', goTitle);
 function setMuted(v) {
   muted = v;
   setMasterMute();
+  applyVolume();
   $('mute-title').textContent = muted ? '🔇' : '🔊';
   $('mute-pause').textContent = muted ? '🔇 サウンド：OFF' : '🔊 サウンド：ON';
 }
 $('mute-title').addEventListener('click', () => { initAudio(); setMuted(!muted); });
 $('mute-pause').addEventListener('click', () => setMuted(!muted));
+
+// 設定画面（タイトルと一時停止から開く）
+const optRows = [['opt-bgm', 'bgm'], ['opt-se', 'se'], ['opt-sens', 'sens']];
+function syncOpt() {
+  for (const [id, k] of optRows) { $(id).value = OPT[k]; $(id + '-v').textContent = OPT[k] + (k === 'sens' ? '%' : ''); }
+  $('opt-fx').checked = !!OPT.fx;
+}
+function saveOpt() { try { localStorage.setItem('iLoveBearOpt', JSON.stringify(OPT)); } catch (e) {} }
+for (const [id, k] of optRows) {
+  $(id).addEventListener('input', () => { OPT[k] = Number($(id).value); syncOpt(); applyVolume(); saveOpt(); });
+  if (k === 'se') $(id).addEventListener('change', () => sfx('hit'));
+}
+$('opt-fx').addEventListener('change', () => { OPT.fx = $('opt-fx').checked ? 1 : 0; saveOpt(); });
+const openOpt = () => { initAudio(); syncOpt(); $('settings').classList.remove('hidden'); };
+const closeOpt = () => $('settings').classList.add('hidden');
+$('opt-title').addEventListener('click', openOpt);
+$('opt-pause').addEventListener('click', openOpt);
+$('opt-close').addEventListener('click', closeOpt);
+syncOpt();
+// 最初の操作でタイトル曲を鳴らす（ブラウザは操作前の再生を禁止している）
+for (const ev of ['click', 'touchend', 'keydown']) window.addEventListener(ev, function first() { initAudio(); window.removeEventListener(ev, first); });
 
 // 操作説明タブ
 function setTab(name) {
@@ -4685,7 +5084,7 @@ function selectDifficulty(lv) {
   document.querySelectorAll('.dbtn').forEach(b => b.classList.toggle('on', Number(b.dataset.lv) === lv));
   document.querySelectorAll('.diff-name').forEach(n => { n.textContent = DIFFS[lv].name; });
   const vals = { polarInt: CFG.polarInterval, polarKaki: CFG.polarKaki, polarBee: CFG.polarBee, cost: CFG.specialCost,
-    bearBee: CFG.bearBeeHits, boarInt: CFG.boarInterval, boarHP: CFG.boarHP, samHP: CFG.samuraiHP, freeze: CFG.crocFreeze };
+    bearBee: CFG.bearBeeHits, boarInt: CFG.boarInterval, boarHP: CFG.boarHP, samHP: CFG.samuraiHP, pBoar: PTS.boar, pCrow: PTS.crow, pSam: PTS.samurai, pKin: PTS.kintaro, freeze: CFG.crocFreeze };
   document.querySelectorAll('[data-k]').forEach(s => { if (vals[s.dataset.k] != null) s.textContent = vals[s.dataset.k]; });
   best = loadBest(lv);
   $('best-title').textContent = best;
@@ -4707,7 +5106,7 @@ function onResize() {
   camera.updateProjectionMatrix();
   vmCam.aspect = camera.aspect;
   vmCam.updateProjectionMatrix();
-  pMat.uniforms.uScale.value = renderer.getDrawingBufferSize(new THREE.Vector2()).y / (2 * Math.tan(camera.fov * Math.PI / 360));
+  pMat.uniforms.uScale.value = renderer.getDrawingBufferSize(new THREE.Vector2()).y / (2 * Math.tan(72 * Math.PI / 360));
   sizeRadar();
   if (joy.id === null) restJoy();
   checkOrientation();
@@ -4752,6 +5151,7 @@ function frame(now) {
   titleProps.g.visible = menu;
   if (menu) animTitleProps(dt);
   updateAudio(dt);
+  updateBGM(dt);
   if (state !== 'paused') {
     updateAmbient(dt);
     swayHive(Math.max(0, hiveShake));
@@ -4785,7 +5185,6 @@ showOnly('title');
 onResize();
 requestAnimationFrame(frame);
 })();
-
 </script>
 <script>
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
