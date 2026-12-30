@@ -4,7 +4,7 @@
   "description": "柿を投げてクマと仲良くなる里山3Dゲーム",
   "start_url": "./index.html",
   "scope": "./",
-  "display": "fullscreen",
+  "display": "standalone",
   "orientation": "landscape",
   "background_color": "#16240c",
   "theme_color": "#16240c",
